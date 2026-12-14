@@ -14,19 +14,19 @@ const SEKMELER = [
 ];
 
 export default function App() {
-  const [profil, setProfil] = useLocalStorage("damla_profil", null);
-  const [kayitlar, setKayitlar] = useLocalStorage("damla_kayitlar", []);
+  const [profil, setProfil] = useLocalStorage("yudummetre_profil", null);
+  const [kayitlar, setKayitlar] = useLocalStorage("yudummetre_kayitlar", []);
   // Hangi gün kaç dakika spor yapıldı: { "2026-12-14": 45, ... }
-  const [spor, setSpor] = useLocalStorage("damla_spor", {});
+  const [spor, setSpor] = useLocalStorage("yudummetre_spor", {});
   const [sekme, setSekme] = useState("bugun");
 
   const hedef = profil ? hedefHesapla(profil) : null;
 
   // Yanlış bilgi girildiyse ya da bilgisayarı başka biri kullanacaksa:
-  // Damla'nın LocalStorage kayıtlarını tamamen siler ve sayfayı yeniden yükler (Hoş geldin ekranı açılır)
+  // Yudummetre'nin LocalStorage kayıtlarını tamamen siler ve sayfayı yeniden yükler (Hoş geldin ekranı açılır)
   function verileriSil() {
     if (!window.confirm("Profilin, tüm su, çay/kahve ve spor kayıtların silinsin mi? Bu işlem geri alınamaz.")) return;
-    ["damla_profil", "damla_kayitlar", "damla_spor"].forEach((anahtar) => localStorage.removeItem(anahtar));
+    ["yudummetre_profil", "yudummetre_kayitlar", "yudummetre_spor"].forEach((anahtar) => localStorage.removeItem(anahtar));
     window.location.reload();
   }
 
@@ -35,7 +35,7 @@ export default function App() {
       <header className="ust">
         <img src="/favicon.svg" alt="" width="44" height="44" />
         <div>
-          <h1>Damla</h1>
+          <h1>Yudummetre</h1>
           <p className="slogan">Her yudum sayılır</p>
         </div>
       </header>

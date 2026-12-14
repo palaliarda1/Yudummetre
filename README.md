@@ -1,11 +1,11 @@
-# Damla · Su İçme Takipçisi 💧
+# Yudummetre · Su İçme Takipçisi 💧
 
 **Her yudum sayılır.**
-Damla; kilona, yaşına, cinsiyetine ve hareketliliğine göre günlük su hedefini hesaplayan, gün içinde ne kadar su içtiğini takip eden ve haftanın/ayın en çok su içenleri sıralamasıyla bunu eğlenceli hale getiren bir web uygulamasıdır.
+Yudummetre; kilona, yaşına, cinsiyetine ve hareketliliğine göre günlük su hedefini hesaplayan, gün içinde ne kadar su içtiğini takip eden ve haftanın/ayın en çok su içenleri sıralamasıyla bunu eğlenceli hale getiren bir web uygulamasıdır.
 
 Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje çalışması
 
-🔗 **Canlı site:** https://damla-phi.vercel.app
+🔗 **Canlı site:** https://yudummetre.vercel.app
 
 | Bugün | Geçmiş | Sıralama |
 |---|---|---|
@@ -57,8 +57,8 @@ LocalStorage her kullanıcının kendi tarayıcısında durduğu için gerçek k
 Bilgisayarda [Node.js](https://nodejs.org) kurulu olmalı.
 
 ```bash
-git clone https://github.com/palaliarda1/damla.git
-cd damla
+git clone https://github.com/palaliarda1/yudummetre.git
+cd yudummetre
 npm install
 npm run dev
 ```
