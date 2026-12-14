@@ -31,7 +31,7 @@ export default function Siralama({ profil, hedef, kayitlar, spor }) {
             <button className={donem === "ay" ? "aktif" : ""} aria-pressed={donem === "ay"} onClick={() => setDonem("ay")}>Aylık</button>
           </div>
         </div>
-        <p className="kucuk">Son {gunSayisi} günde içilen toplam su. Sen <strong>{benimSiram}.</strong> sıradasın.</p>
+        <p className="kucuk">Son {gunSayisi} günde içilen toplam sıvı (çay ve kahve dahil). Sen <strong>{benimSiram}.</strong> sıradasın.</p>
 
         <ol className="siralama">
           {liste.map((k, i) => (

@@ -15,9 +15,9 @@ Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje 
 | Sekme | Ne yapıyor |
 |---|---|
 | **Karşılama** | İlk açılışta ad, kilo, yaş, cinsiyet ve hareketlilik sorulur; kişiye özel günlük hedef hesaplanır |
-| **Bugün** | Günlük hedefe ne kadar yaklaşıldığını gösteren halka grafik, tek tıkla bardak (200 ml) / kutu (330 ml) / şişe (500 ml) ekleme, farklı miktar girme, bugünkü kayıtları silme. **Bugün spor 🏃** kartından +15 / +30 / +60 dk spor girilir, o günün hedefi artar |
+| **Bugün** | Günlük hedefe ne kadar yaklaşıldığını gösteren halka grafik, tek tıkla bardak (200 ml) / kutu (330 ml) / şişe (500 ml) ekleme, farklı miktar girme, bugünkü kayıtları silme. **Çay / kahve** ekleme (🍵 ince belli bardak çay 100 ml, ☕ fincan kahve 150 ml), bugünkü kafein sayacı ve 400 mg'ı geçince uyarı. **Bugün spor 🏃** kartından +15 / +30 / +60 dk spor girilir, o günün hedefi artar |
 | **Geçmiş** | Son 7 günün toplamı, kaç gün hedefin tutturulduğu, üst üste hedef tutturulan gün serisi 🔥 ve hedef çizgili çubuk grafik. Spor yapılan günler 🏃 ile işaretlenir |
-| **Sıralama** | Haftalık / aylık "en çok su içenler" listesi, madalyalar ve hedef oranı |
+| **Sıralama** | Haftalık / aylık "en çok su içenler" listesi (çay ve kahve dahil toplam sıvı), madalyalar ve hedef oranı |
 | **Profil** | Hedefin nasıl hesaplandığı adım adım, bilgileri düzenleme, denemek için örnek geçmiş ekleme, tüm verileri silme |
 
 - Veriler **LocalStorage**'da (tarayıcının kendi hafızasında) saklanır, sayfa kapanıp açılınca kaybolmaz. Sunucu veya hesap yok.
@@ -36,6 +36,11 @@ Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje 
 65 yaş üstü için ayrıca "susamayı beklemeden iç" hatırlatması gösterilir.
 
 > Bu hesap genel bir tahmindir, sağlık tavsiyesi değildir.
+
+### Çay ve kahve neden sayılıyor?
+"Kafein vücuttan su attırır" yaygın bir inanış ama araştırmalara göre **normal miktarda** çay ve kahve vücuttan su attırmıyor, içindeki su da günlük sıvıya katkı sağlıyor. Bu yüzden çay ve kahve hedefe sayılır. Ancak kafeinin bir sınırı var:
+- İnce belli bardak çay (100 ml) ≈ 40 mg, fincan kahve (150 ml) ≈ 90 mg kafein olarak sayılır.
+- Yetişkinler için günde **400 mg** güvenli sınır kabul ediliyor. Bu sınır geçilince uygulama "birkaç bardak sade su iyi gelir" uyarısı gösterir.
 
 ### Sıralama hakkında
 LocalStorage her kullanıcının kendi tarayıcısında durduğu için gerçek kullanıcılar birbirini göremez. Sıralamanın boş kalmaması için **6 hayali (demo) kullanıcı** eklendi. Bu kullanıcıların her günkü miktarı isme ve tarihe göre sabit üretilir, böylece sayfa yenilenince sıralama değişmez. Gerçek kullanıcılar arasında sıralama yapmak için bir sunucu ve veritabanı gerekir; bu, projenin bir sonraki adımı olabilir.
@@ -83,7 +88,7 @@ Geliştirmenin her aşamasında yapay zeka asistanı olarak **Claude** (Claude C
 | **Kurulum** | `npm create vite@latest` ile React projesini kurmak, şablon dosyalarını temizlemek | Node.js ve Git kurulumunu onayladım |
 | **Bileşen üretimi** | Karşılama formu, Bugün, Geçmiş, Sıralama ve Profil bileşenleri; LocalStorage'a otomatik kaydeden `useLocalStorage` kancası; SVG halka grafik | Her bileşenin ne yaptığını sorup anladım |
 | **Hedef formülü** | Basit ve açıklanabilir bir su hedefi formülü önermesi | Formülün uygulamada adım adım gösterilmesini ve "sağlık tavsiyesi değildir" notunu istedim |
-| **Araştırma ve yeni özellik** | "Su hesabında boy önemli mi, başka neler eklenebilir?" diye internette araştırma yapması | Boyun kullanılmadığını öğrendim. Önerilen seçenekler arasından (sıcak hava, çay/kahve, hamilelik, spor) sadece **spor** eklenmesine karar verdim |
+| **Araştırma ve yeni özellik** | "Su hesabında boy önemli mi, başka neler eklenebilir?" diye internette araştırma yapması | Boyun kullanılmadığını öğrendim. Önerilen seçenekler arasından (sıcak hava, çay/kahve, hamilelik, spor) **spor** ve **çay/kahve** eklenmesine karar verdim. "Kafein su attırır, daha çok su içmek gerekir" diye düşünüyordum; yapay zeka bunun normal miktarda geçerli olmadığını söyledi, ben de kafein sınırı geçilince uyarı verilmesini istedim |
 | **Stil** | Su temasına uygun mavi tonlarda saf CSS, telefon görünümü, karanlık mod | Görünümü kontrol ettim |
 | **Hata ayıklama ve test** | Tarayıcıda profil oluşturma, su ekleme, sekmeler arası geçişi denemek. Sıralamadaki "hedefin %90'i" gibi yanlış Türkçe ek bulundu ve "hedef oranı %90" olarak düzeltildi | Uygulamayı kendi bilgisayarımda denedim |
 | **Dokümantasyon** | Bu README'nin taslağı | Taslağı okuyup kendi projeme göre düzelttim |

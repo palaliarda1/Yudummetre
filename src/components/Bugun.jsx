@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { bugun, simdikiSaat, yeniId, mlYazisi, sporEki, BARDAKLAR } from "../yardimcilar";
+import {
+  bugun, simdikiSaat, yeniId, mlYazisi, sporEki, BARDAKLAR,
+  ICECEKLER, TUR_SIMGE, TUR_ADI, KAFEIN_SINIRI, kafeinHesapla,
+} from "../yardimcilar";
 
 const SPOR_SURELERI = [15, 30, 60];
 const EN_FAZLA_SPOR = 300; // günde en fazla 5 saat girilebilir
@@ -8,6 +11,10 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar, spor, setS
   const [ozel, setOzel] = useState("");
   const bugunku = kayitlar.filter((k) => k.tarih === bugun());
   const icilen = bugunku.reduce((t, k) => t + k.ml, 0);
+  // Çay ve kahveden gelen sıvı ile bugünkü toplam kafein
+  const cayKahveMl = bugunku.filter((k) => k.tur && k.tur !== "su").reduce((t, k) => t + k.ml, 0);
+  const suMl = icilen - cayKahveMl;
+  const kafein = bugunku.reduce((t, k) => t + kafeinHesapla(k), 0);
 
   // Bugünkü hedef = normal hedef + bugünkü sporun eki
   const sporDakika = spor[bugun()] || 0;
@@ -31,8 +38,9 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar, spor, setS
   const R = 80;
   const CEVRE = 2 * Math.PI * R;
 
-  function ekle(ml) {
-    setKayitlar([...kayitlar, { id: yeniId(), tarih: bugun(), saat: simdikiSaat(), ml }]);
+  // tur: "su", "cay" ya da "kahve"
+  function ekle(ml, tur = "su") {
+    setKayitlar([...kayitlar, { id: yeniId(), tarih: bugun(), saat: simdikiSaat(), ml, tur }]);
   }
 
   function ozelEkle(e) {
@@ -65,6 +73,9 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar, spor, setS
           {ekMl > 0 && (
             <p className="kucuk">{mlYazisi(hedef.ml)} + {mlYazisi(ekMl)} spor eki 🏃</p>
           )}
+          {cayKahveMl > 0 && (
+            <p className="kucuk">💧 {mlYazisi(suMl)} su + 🍵☕ {mlYazisi(cayKahveMl)} çay/kahve</p>
+          )}
           {kalan > 0 ? (
             <p>Hedefe <strong>{mlYazisi(kalan)}</strong> kaldı, yaklaşık <strong>{Math.ceil(kalan / 200)} bardak</strong>.</p>
           ) : (
@@ -89,6 +100,27 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar, spor, setS
           <input id="ozel-ml" type="number" min="10" max="2000" placeholder="ör. 150" value={ozel} onChange={(e) => setOzel(e.target.value)} />
           <button type="submit" className="buton">Ekle</button>
         </form>
+      </div>
+
+      <div className="kart">
+        <h2>Çay / kahve ekle</h2>
+        <p className="kucuk">Normal miktarda çay ve kahve vücuttan su attırmaz, içindeki su da günlük sıvına sayılır. Ama kafeinin de bir sınırı var.</p>
+        <div className="bardaklar iki">
+          {ICECEKLER.map((i) => (
+            <button key={i.tur} className="bardak" onClick={() => ekle(i.ml, i.tur)}
+              aria-label={`${i.ad} ekle, ${i.ml} mililitre`}>
+              <span className="bardak-simge" aria-hidden="true">{i.simge}</span>
+              <span>{i.ad} <span className="kucuk">({i.aciklama})</span></span>
+              <strong>{i.ml} ml · ~{i.kafein} mg kafein</strong>
+            </button>
+          ))}
+        </div>
+        <p className="spor-ozet" role="status">
+          Bugünkü kafein: <strong>{kafein} mg</strong> / {KAFEIN_SINIRI} mg
+        </p>
+        {kafein > KAFEIN_SINIRI && (
+          <p className="uyari">⚠️ Bugün çok kafein aldın. Birkaç bardak sade su iyi gelir 💧</p>
+        )}
       </div>
 
       <div className="kart">
@@ -118,7 +150,9 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar, spor, setS
         <ul className="liste">
           {[...bugunku].reverse().map((k) => (
             <li key={k.id}>
-              <span><span className="saat">{k.saat}</span> · {mlYazisi(k.ml)}</span>
+              <span>
+                <span className="saat">{k.saat}</span> · {TUR_SIMGE[k.tur ?? "su"]} {mlYazisi(k.ml)} {TUR_ADI[k.tur ?? "su"]}
+              </span>
               <button className="sil" onClick={() => sil(k.id)} aria-label={`${k.saat} kaydını sil`}>Sil</button>
             </li>
           ))}

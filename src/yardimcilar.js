@@ -147,3 +147,22 @@ export const BARDAKLAR = [
   { ml: 330, ad: "Kutu", simge: "🥤" },
   { ml: 500, ad: "Şişe", simge: "🧴" },
 ];
+
+// ---------- Çay ve kahve ----------
+// Normal miktarda çay ve kahve vücuttan su attırmaz, içindeki su da günlük sıvıya sayılır.
+// Kafein: ince belli bardak çay (100 ml) ~40 mg, fincan kahve (150 ml) ~90 mg.
+export const ICECEKLER = [
+  { tur: "cay", ml: 100, ad: "Çay", aciklama: "ince belli bardak", simge: "🍵", kafein: 40 },
+  { tur: "kahve", ml: 150, ad: "Kahve", aciklama: "fincan", simge: "☕", kafein: 90 },
+];
+export const TUR_SIMGE = { su: "💧", cay: "🍵", kahve: "☕" };
+export const TUR_ADI = { su: "su", cay: "çay", kahve: "kahve" };
+
+// Yetişkinler için günde 400 mg kafein güvenli sınır olarak kabul ediliyor
+export const KAFEIN_SINIRI = 400;
+
+// Bir kaydın kafeini, içeceğin ml'sine göre orantılı hesaplanır (eski kayıtlarda tür yoksa sudur)
+export function kafeinHesapla(kayit) {
+  const icecek = ICECEKLER.find((i) => i.tur === kayit.tur);
+  return icecek ? Math.round((kayit.ml / icecek.ml) * icecek.kafein) : 0;
+}
