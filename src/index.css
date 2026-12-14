@@ -104,6 +104,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   background: rgba(255, 122, 89, 0.12); color: var(--vurgu); font-weight: 600;
 }
 
+/* Verileri sil ve baştan başla */
+.sifirla-alani { text-align: center; margin: 28px 0 6px; }
+.sifirla-alani p { margin: 6px 0 0; }
+.sifirla {
+  padding: 10px 20px; border: 1px solid var(--vurgu); border-radius: 999px;
+  background: transparent; color: var(--vurgu);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.sifirla:hover { background: var(--vurgu); color: #fff; }
+
 /* Spor */
 .spor-satiri { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
 .spor-satiri .buton:disabled { opacity: 0.5; cursor: not-allowed; }

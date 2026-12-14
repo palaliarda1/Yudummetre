@@ -22,6 +22,14 @@ export default function App() {
 
   const hedef = profil ? hedefHesapla(profil) : null;
 
+  // Yanlış bilgi girildiyse ya da bilgisayarı başka biri kullanacaksa:
+  // Damla'nın LocalStorage kayıtlarını tamamen siler ve sayfayı yeniden yükler (Hoş geldin ekranı açılır)
+  function verileriSil() {
+    if (!window.confirm("Profilin, tüm su, çay/kahve ve spor kayıtların silinsin mi? Bu işlem geri alınamaz.")) return;
+    ["damla_profil", "damla_kayitlar", "damla_spor"].forEach((anahtar) => localStorage.removeItem(anahtar));
+    window.location.reload();
+  }
+
   return (
     <div className="kapsayici">
       <header className="ust">
@@ -61,10 +69,17 @@ export default function App() {
             {sekme === "gecmis" && <Gecmis hedef={hedef} kayitlar={kayitlar} spor={spor} />}
             {sekme === "siralama" && <Siralama profil={profil} hedef={hedef} kayitlar={kayitlar} spor={spor} />}
             {sekme === "profil" && (
-              <Profil profil={profil} setProfil={setProfil} hedef={hedef} kayitlar={kayitlar} setKayitlar={setKayitlar} setSpor={setSpor} />
+              <Profil profil={profil} setProfil={setProfil} hedef={hedef} kayitlar={kayitlar} setKayitlar={setKayitlar} verileriSil={verileriSil} />
             )}
           </main>
         </>
+      )}
+
+      {profil && (
+        <div className="sifirla-alani">
+          <button className="sifirla" onClick={verileriSil}>🔄 Verileri sil ve baştan başla</button>
+          <p className="kucuk">Yanlış bilgi girdiysen ya da bilgisayarı başka biri kullanacaksa.</p>
+        </div>
       )}
 
       <footer className="alt">

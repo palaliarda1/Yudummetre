@@ -2,20 +2,13 @@ import { useState } from "react";
 import ProfilFormu from "./ProfilFormu";
 import { mlYazisi, ornekGecmis, bugun } from "../yardimcilar";
 
-export default function Profil({ profil, setProfil, hedef, kayitlar, setKayitlar, setSpor }) {
+export default function Profil({ profil, setProfil, hedef, kayitlar, setKayitlar, verileriSil }) {
   const [mesaj, setMesaj] = useState("");
 
   function ornekEkle() {
     const eskiGunlerHaric = kayitlar.filter((k) => k.tarih === bugun());
     setKayitlar([...ornekGecmis(hedef.ml), ...eskiGunlerHaric]);
     setMesaj("Son 6 güne örnek kayıtlar eklendi. Geçmiş ve Sıralama sekmelerine bak.");
-  }
-
-  function hepsiniSil() {
-    if (!window.confirm("Profilin, tüm su ve spor kayıtların silinsin mi? Bu işlem geri alınamaz.")) return;
-    setKayitlar([]);
-    setSpor({});
-    setProfil(null);
   }
 
   return (
@@ -47,7 +40,7 @@ export default function Profil({ profil, setProfil, hedef, kayitlar, setKayitlar
         <p className="kucuk">Uygulamayı denemek için son 6 güne örnek su kayıtları ekleyebilirsin (bugünkü kayıtlar korunur, eski günler değişir).</p>
         <div className="dugme-satiri">
           <button className="buton ikincil" onClick={ornekEkle}>Örnek geçmiş ekle</button>
-          <button className="tehlike" onClick={hepsiniSil}>Tüm verileri sil</button>
+          <button className="tehlike" onClick={verileriSil}>Tüm verileri sil</button>
         </div>
       </div>
     </section>

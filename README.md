@@ -21,6 +21,7 @@ Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje 
 | **Profil** | Hedefin nasıl hesaplandığı adım adım, bilgileri düzenleme, denemek için örnek geçmiş ekleme, tüm verileri silme |
 
 - Veriler **LocalStorage**'da (tarayıcının kendi hafızasında) saklanır, sayfa kapanıp açılınca kaybolmaz. Sunucu veya hesap yok.
+- Her sekmenin altındaki **🔄 Verileri sil ve baştan başla** butonu, yanlış bilgi girildiyse ya da bilgisayarı başka biri kullanacaksa bütün kayıtları siler ve Hoş geldin ekranına döner (önce onay sorar).
 - Telefonda düzgün görünür, bilgisayar karanlık moddaysa otomatik koyu temaya geçer.
 
 ### Günlük hedef nasıl hesaplanıyor?
