@@ -5,7 +5,7 @@ Damla; kilona, yaşına, cinsiyetine ve hareketliliğine göre günlük su hedef
 
 Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje çalışması
 
-🔗 **Canlı site:** CANLI_LINK
+🔗 **Canlı site:** https://damla-phi.vercel.app
 
 | Bugün | Geçmiş | Sıralama |
 |---|---|---|
