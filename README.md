@@ -5,7 +5,7 @@ Yudummetre; kilona, yaşına, cinsiyetine ve hareketliliğine göre günlük su 
 
 Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje çalışması
 
-🔗 **Canlı site:** https://yudummetre.vercel.app
+🔗 **Canlı site:** https://yudummetre-phi.vercel.app
 
 | Bugün | Geçmiş | Sıralama |
 |---|---|---|
