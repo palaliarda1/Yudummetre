@@ -1,12 +1,31 @@
 import { useState } from "react";
-import { bugun, simdikiSaat, yeniId, mlYazisi, BARDAKLAR } from "../yardimcilar";
+import { bugun, simdikiSaat, yeniId, mlYazisi, sporEki, BARDAKLAR } from "../yardimcilar";
 
-export default function Bugun({ profil, hedef, kayitlar, setKayitlar }) {
+const SPOR_SURELERI = [15, 30, 60];
+const EN_FAZLA_SPOR = 300; // günde en fazla 5 saat girilebilir
+
+export default function Bugun({ profil, hedef, kayitlar, setKayitlar, spor, setSpor }) {
   const [ozel, setOzel] = useState("");
   const bugunku = kayitlar.filter((k) => k.tarih === bugun());
   const icilen = bugunku.reduce((t, k) => t + k.ml, 0);
-  const oran = Math.min(icilen / hedef.ml, 1);
-  const kalan = Math.max(hedef.ml - icilen, 0);
+
+  // Bugünkü hedef = normal hedef + bugünkü sporun eki
+  const sporDakika = spor[bugun()] || 0;
+  const ekMl = sporEki(sporDakika);
+  const bugunHedef = hedef.ml + ekMl;
+
+  const oran = Math.min(icilen / bugunHedef, 1);
+  const kalan = Math.max(bugunHedef - icilen, 0);
+
+  function sporEkle(dakika) {
+    setSpor({ ...spor, [bugun()]: Math.min(sporDakika + dakika, EN_FAZLA_SPOR) });
+  }
+
+  function sporSifirla() {
+    const yeni = { ...spor };
+    delete yeni[bugun()];
+    setSpor(yeni);
+  }
 
   // Halka grafiği için çember hesabı
   const R = 80;
@@ -33,7 +52,7 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar }) {
     <section>
       <div className="kart halka-kart">
         <svg className="halka" viewBox="0 0 200 200" role="img"
-          aria-label={`Bugün ${mlYazisi(icilen)} içtin, hedef ${mlYazisi(hedef.ml)}`}>
+          aria-label={`Bugün ${mlYazisi(icilen)} içtin, hedef ${mlYazisi(bugunHedef)}`}>
           <circle cx="100" cy="100" r={R} className="halka-zemin" />
           <circle cx="100" cy="100" r={R} className={oran >= 1 ? "halka-dolu tamam" : "halka-dolu"}
             strokeDasharray={CEVRE} strokeDashoffset={CEVRE * (1 - oran)} transform="rotate(-90 100 100)" />
@@ -42,7 +61,10 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar }) {
         </svg>
         <div className="halka-bilgi">
           <h2>Merhaba {profil.ad}!</h2>
-          <p>Bugünkü hedefin <strong>{mlYazisi(hedef.ml)}</strong>.</p>
+          <p>Bugünkü hedefin <strong>{mlYazisi(bugunHedef)}</strong>.</p>
+          {ekMl > 0 && (
+            <p className="kucuk">{mlYazisi(hedef.ml)} + {mlYazisi(ekMl)} spor eki 🏃</p>
+          )}
           {kalan > 0 ? (
             <p>Hedefe <strong>{mlYazisi(kalan)}</strong> kaldı, yaklaşık <strong>{Math.ceil(kalan / 200)} bardak</strong>.</p>
           ) : (
@@ -67,6 +89,27 @@ export default function Bugun({ profil, hedef, kayitlar, setKayitlar }) {
           <input id="ozel-ml" type="number" min="10" max="2000" placeholder="ör. 150" value={ozel} onChange={(e) => setOzel(e.target.value)} />
           <button type="submit" className="buton">Ekle</button>
         </form>
+      </div>
+
+      <div className="kart">
+        <h2>Bugün spor 🏃</h2>
+        <p className="kucuk">Spor yaparken terle su kaybedersin. Her 30 dakika spor için hedefine yaklaşık 350 ml eklenir.</p>
+        <div className="spor-satiri">
+          {SPOR_SURELERI.map((d) => (
+            <button key={d} className="buton ikincil" onClick={() => sporEkle(d)}
+              disabled={sporDakika >= EN_FAZLA_SPOR} aria-label={`${d} dakika spor ekle`}>
+              +{d} dk
+            </button>
+          ))}
+          {sporDakika > 0 && (
+            <button className="tehlike" onClick={sporSifirla}>Sıfırla</button>
+          )}
+        </div>
+        <p className="spor-ozet" role="status">
+          {sporDakika > 0
+            ? <>Bugün <strong>{sporDakika} dk</strong> spor yaptın → hedefine <strong>+{mlYazisi(ekMl)}</strong> eklendi.</>
+            : "Bugün henüz spor girmedin."}
+        </p>
       </div>
 
       <div className="kart">

@@ -16,6 +16,8 @@ const SEKMELER = [
 export default function App() {
   const [profil, setProfil] = useLocalStorage("damla_profil", null);
   const [kayitlar, setKayitlar] = useLocalStorage("damla_kayitlar", []);
+  // Hangi gün kaç dakika spor yapıldı: { "2026-12-14": 45, ... }
+  const [spor, setSpor] = useLocalStorage("damla_spor", {});
   const [sekme, setSekme] = useState("bugun");
 
   const hedef = profil ? hedefHesapla(profil) : null;
@@ -53,11 +55,13 @@ export default function App() {
           </nav>
 
           <main>
-            {sekme === "bugun" && <Bugun profil={profil} hedef={hedef} kayitlar={kayitlar} setKayitlar={setKayitlar} />}
-            {sekme === "gecmis" && <Gecmis hedef={hedef} kayitlar={kayitlar} />}
-            {sekme === "siralama" && <Siralama profil={profil} hedef={hedef} kayitlar={kayitlar} />}
+            {sekme === "bugun" && (
+              <Bugun profil={profil} hedef={hedef} kayitlar={kayitlar} setKayitlar={setKayitlar} spor={spor} setSpor={setSpor} />
+            )}
+            {sekme === "gecmis" && <Gecmis hedef={hedef} kayitlar={kayitlar} spor={spor} />}
+            {sekme === "siralama" && <Siralama profil={profil} hedef={hedef} kayitlar={kayitlar} spor={spor} />}
             {sekme === "profil" && (
-              <Profil profil={profil} setProfil={setProfil} hedef={hedef} kayitlar={kayitlar} setKayitlar={setKayitlar} />
+              <Profil profil={profil} setProfil={setProfil} hedef={hedef} kayitlar={kayitlar} setKayitlar={setKayitlar} setSpor={setSpor} />
             )}
           </main>
         </>

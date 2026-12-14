@@ -97,6 +97,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .ozel-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ozel-form input { width: 120px; }
 
+/* Spor */
+.spor-satiri { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.spor-satiri .buton:disabled { opacity: 0.5; cursor: not-allowed; }
+.spor-ozet { margin: 4px 0 0; }
+
 /* Formlar */
 .form label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-weight: 600; font-size: 0.95rem; }
 .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

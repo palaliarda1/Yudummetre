@@ -77,6 +77,7 @@ export function hedefHesapla(profil) {
     `Alt sınır (${CINSIYET_ADI[profil.cinsiyet] ?? "belirtilmemiş"}): ${mlYazisi(altSinir)} → büyük olan alınır: ${mlYazisi(temel)}`,
     `Hareketlilik (${AKTIVITE_ADI[profil.aktivite] ?? "düşük"}): +${mlYazisi(ek)}`,
     `Günlük hedef: ${mlYazisi(ml)} (50 ml'ye yuvarlandı)`,
+    `Spor yaptığın günler: her 30 dakika spor için +350 ml (Bugün sekmesinden girilir, sadece o günü etkiler)`,
   ];
   const ipucu = profil.yas >= 65
     ? "65 yaş üstünde susama hissi azalabiliyor. Susamayı beklemeden gün içine yayarak içmeye çalış."
@@ -85,6 +86,14 @@ export function hedefHesapla(profil) {
       : null;
   return { ml, adimlar, ipucu };
 }
+
+// ---------- Spor ----------
+// Spor sırasında terle su kaybedilir. Her 30 dakika spor için yaklaşık 350 ml ekstra su önerilir.
+// Sonuç 50 ml'ye yuvarlanır: 15 dk → 200 ml, 30 dk → 350 ml, 60 dk → 700 ml
+export const sporEki = (dakika) => Math.round(((dakika || 0) / 30) * 350 / 50) * 50;
+
+// Bir günün hedefi = normal hedef + o gün yapılan sporun eki
+export const gununHedefi = (hedefMl, spor, tarih) => hedefMl + sporEki(spor[tarih]);
 
 // ---------- Hayali (demo) kullanıcılar ----------
 // Sıralamanın boş kalmaması için. Gerçek bir sıralama için sunucu ve veritabanı gerekir.

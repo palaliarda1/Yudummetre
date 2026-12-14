@@ -1,11 +1,14 @@
-import { sonGunler, kisaGunAdi, litreYazisi, mlYazisi, bugun } from "../yardimcilar";
+import { sonGunler, kisaGunAdi, litreYazisi, mlYazisi, bugun, gununHedefi } from "../yardimcilar";
 
-export default function Gecmis({ hedef, kayitlar }) {
+export default function Gecmis({ hedef, kayitlar, spor }) {
   const gunler = sonGunler(7);
   const gunluk = gunler.map((g) => kayitlar.filter((k) => k.tarih === g).reduce((t, k) => t + k.ml, 0));
+  // Spor yapılan günlerde o günün hedefi daha yüksek
+  const gunHedefleri = gunler.map((g) => gununHedefi(hedef.ml, spor, g));
   const toplam = gunluk.reduce((t, x) => t + x, 0);
-  const hedefGunu = gunluk.filter((x) => x >= hedef.ml).length;
-  const enYuksek = Math.max(...gunluk, hedef.ml) * 1.2;
+  const hedefGunu = gunluk.filter((x, i) => x >= gunHedefleri[i]).length;
+  const sporGunu = gunler.filter((g) => spor[g] > 0).length;
+  const enYuksek = Math.max(...gunluk, ...gunHedefleri) * 1.2;
 
   // Seri: bugünden (bugün henüz bitmediyse dünden) geriye doğru, hedefin tutturulduğu ardışık gün sayısı
   const tumGunler = sonGunler(365);
@@ -13,7 +16,7 @@ export default function Gecmis({ hedef, kayitlar }) {
   let seri = 0;
   for (let i = tumGunler.length - 1; i >= 0; i--) {
     const g = tumGunler[i];
-    if (gunToplami(g) >= hedef.ml) seri++;
+    if (gunToplami(g) >= gununHedefi(hedef.ml, spor, g)) seri++;
     else if (g === bugun()) continue; // bugün henüz bitmedi, seriyi bozmasın
     else break;
   }
@@ -44,9 +47,13 @@ export default function Gecmis({ hedef, kayitlar }) {
             </div>
             {gunler.map((g, i) => (
               <div className="sutun" key={g}>
-                <span className="sutun-deger">{gunluk[i] > 0 ? litreYazisi(gunluk[i]) : "–"}</span>
-                <div className={gunluk[i] >= hedef.ml ? "sutun-cubuk tamam" : "sutun-cubuk"}
-                  style={{ height: `${(gunluk[i] / enYuksek) * 100}%` }} title={mlYazisi(gunluk[i])} />
+                <span className="sutun-deger">
+                  {spor[g] > 0 && <span title={`${spor[g]} dk spor`}>🏃 </span>}
+                  {gunluk[i] > 0 ? litreYazisi(gunluk[i]) : "–"}
+                </span>
+                <div className={gunluk[i] >= gunHedefleri[i] ? "sutun-cubuk tamam" : "sutun-cubuk"}
+                  style={{ height: `${(gunluk[i] / enYuksek) * 100}%` }}
+                  title={`${mlYazisi(gunluk[i])} / hedef ${mlYazisi(gunHedefleri[i])}`} />
               </div>
             ))}
           </div>
@@ -56,7 +63,10 @@ export default function Gecmis({ hedef, kayitlar }) {
             ))}
           </div>
         </div>
-        <p className="kucuk">Koyu mavi sütunlar hedefin tutturulduğu günler.</p>
+        <p className="kucuk">
+          Koyu mavi sütunlar hedefin tutturulduğu günler. 🏃 olan günlerde spor yapıldığı için o günün hedefi daha yüksek.
+          {sporGunu > 0 && <> Son 7 günde <strong>{sporGunu} gün</strong> spor yaptın.</>}
+        </p>
       </div>
     </section>
   );

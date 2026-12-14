@@ -15,8 +15,8 @@ Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje 
 | Sekme | Ne yapıyor |
 |---|---|
 | **Karşılama** | İlk açılışta ad, kilo, yaş, cinsiyet ve hareketlilik sorulur; kişiye özel günlük hedef hesaplanır |
-| **Bugün** | Günlük hedefe ne kadar yaklaşıldığını gösteren halka grafik, tek tıkla bardak (200 ml) / kutu (330 ml) / şişe (500 ml) ekleme, farklı miktar girme, bugünkü kayıtları silme |
-| **Geçmiş** | Son 7 günün toplamı, kaç gün hedefin tutturulduğu, üst üste hedef tutturulan gün serisi 🔥 ve hedef çizgili çubuk grafik |
+| **Bugün** | Günlük hedefe ne kadar yaklaşıldığını gösteren halka grafik, tek tıkla bardak (200 ml) / kutu (330 ml) / şişe (500 ml) ekleme, farklı miktar girme, bugünkü kayıtları silme. **Bugün spor 🏃** kartından +15 / +30 / +60 dk spor girilir, o günün hedefi artar |
+| **Geçmiş** | Son 7 günün toplamı, kaç gün hedefin tutturulduğu, üst üste hedef tutturulan gün serisi 🔥 ve hedef çizgili çubuk grafik. Spor yapılan günler 🏃 ile işaretlenir |
 | **Sıralama** | Haftalık / aylık "en çok su içenler" listesi, madalyalar ve hedef oranı |
 | **Profil** | Hedefin nasıl hesaplandığı adım adım, bilgileri düzenleme, denemek için örnek geçmiş ekleme, tüm verileri silme |
 
@@ -28,8 +28,11 @@ Hazırlayan: **Efe Arda Palalı** · Web Geliştirme; Yapay Zeka eğitimi proje 
 2. Cinsiyete göre alt sınır: kadın 1.600 ml, erkek 2.000 ml, belirtilmemiş 1.800 ml. İkisinden büyük olan alınır.
 3. Hareketlilik eki: düşük +0, orta +350 ml, yüksek +700 ml
 4. Sonuç 50 ml'ye yuvarlanır.
+5. **Spor eki (sadece o gün için):** her 30 dakika spor için +350 ml, 50 ml'ye yuvarlanır (15 dk → +200 ml, 30 dk → +350 ml, 60 dk → +700 ml). Bu, spor sırasında terle kaybedilen suyu karşılamak için önerilen miktara dayanır.
 
-Örnek: 72 kg, erkek, orta hareketli → 72 × 33 = 2.376 ml → +350 ml → **2.750 ml**.
+Örnek: 72 kg, erkek, orta hareketli → 72 × 33 = 2.376 ml → +350 ml → **2.750 ml**. O gün 45 dk spor yaptıysa hedef 2.750 + 550 = **3.300 ml** olur.
+
+**Neden boy sorulmuyor?** Araştırdığım su hesaplama yöntemlerinin hepsi kiloyu kullanıyor, boyu kullanan yaygın bir yöntem bulamadım. Boyun etkisi zaten kilonun içinde var: uzun biri genelde daha ağırdır.
 65 yaş üstü için ayrıca "susamayı beklemeden iç" hatırlatması gösterilir.
 
 > Bu hesap genel bir tahmindir, sağlık tavsiyesi değildir.
@@ -80,6 +83,7 @@ Geliştirmenin her aşamasında yapay zeka asistanı olarak **Claude** (Claude C
 | **Kurulum** | `npm create vite@latest` ile React projesini kurmak, şablon dosyalarını temizlemek | Node.js ve Git kurulumunu onayladım |
 | **Bileşen üretimi** | Karşılama formu, Bugün, Geçmiş, Sıralama ve Profil bileşenleri; LocalStorage'a otomatik kaydeden `useLocalStorage` kancası; SVG halka grafik | Her bileşenin ne yaptığını sorup anladım |
 | **Hedef formülü** | Basit ve açıklanabilir bir su hedefi formülü önermesi | Formülün uygulamada adım adım gösterilmesini ve "sağlık tavsiyesi değildir" notunu istedim |
+| **Araştırma ve yeni özellik** | "Su hesabında boy önemli mi, başka neler eklenebilir?" diye internette araştırma yapması | Boyun kullanılmadığını öğrendim. Önerilen seçenekler arasından (sıcak hava, çay/kahve, hamilelik, spor) sadece **spor** eklenmesine karar verdim |
 | **Stil** | Su temasına uygun mavi tonlarda saf CSS, telefon görünümü, karanlık mod | Görünümü kontrol ettim |
 | **Hata ayıklama ve test** | Tarayıcıda profil oluşturma, su ekleme, sekmeler arası geçişi denemek. Sıralamadaki "hedefin %90'i" gibi yanlış Türkçe ek bulundu ve "hedef oranı %90" olarak düzeltildi | Uygulamayı kendi bilgisayarımda denedim |
 | **Dokümantasyon** | Bu README'nin taslağı | Taslağı okuyup kendi projeme göre düzelttim |

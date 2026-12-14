@@ -2,7 +2,7 @@ import { useState } from "react";
 import ProfilFormu from "./ProfilFormu";
 import { mlYazisi, ornekGecmis, bugun } from "../yardimcilar";
 
-export default function Profil({ profil, setProfil, hedef, kayitlar, setKayitlar }) {
+export default function Profil({ profil, setProfil, hedef, kayitlar, setKayitlar, setSpor }) {
   const [mesaj, setMesaj] = useState("");
 
   function ornekEkle() {
@@ -12,8 +12,9 @@ export default function Profil({ profil, setProfil, hedef, kayitlar, setKayitlar
   }
 
   function hepsiniSil() {
-    if (!window.confirm("Profilin ve tüm su kayıtların silinsin mi? Bu işlem geri alınamaz.")) return;
+    if (!window.confirm("Profilin, tüm su ve spor kayıtların silinsin mi? Bu işlem geri alınamaz.")) return;
     setKayitlar([]);
+    setSpor({});
     setProfil(null);
   }
 

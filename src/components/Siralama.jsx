@@ -1,18 +1,23 @@
 import { useState } from "react";
-import { sonGunler, demoKullanicilar, litreYazisi } from "../yardimcilar";
+import { sonGunler, demoKullanicilar, litreYazisi, gununHedefi } from "../yardimcilar";
 
 const MADALYA = ["🥇", "🥈", "🥉"];
 
-export default function Siralama({ profil, hedef, kayitlar }) {
+export default function Siralama({ profil, hedef, kayitlar, spor }) {
   const [donem, setDonem] = useState("hafta");
   const gunSayisi = donem === "hafta" ? 7 : 30;
   const gunler = sonGunler(gunSayisi);
 
   const benimToplam = kayitlar.filter((k) => gunler.includes(k.tarih)).reduce((t, k) => t + k.ml, 0);
-  const ben = { ad: profil.ad, hedef: hedef.ml, toplam: benimToplam, demo: false };
+  // Benim dönem hedefim: her günün hedefi (spor eki dahil) toplanır
+  const benimHedefToplami = gunler.reduce((t, g) => t + gununHedefi(hedef.ml, spor, g), 0);
+  const ben = { ad: profil.ad, hedefToplami: benimHedefToplami, toplam: benimToplam, demo: false };
 
-  const liste = [...demoKullanicilar(gunler), ben]
-    .map((k) => ({ ...k, yuzde: Math.round((k.toplam / (k.hedef * gunSayisi)) * 100) }))
+  const liste = [
+    ...demoKullanicilar(gunler).map((k) => ({ ...k, hedefToplami: k.hedef * gunSayisi })),
+    ben,
+  ]
+    .map((k) => ({ ...k, yuzde: Math.round((k.toplam / k.hedefToplami) * 100) }))
     .sort((a, b) => b.toplam - a.toplam);
   const benimSiram = liste.findIndex((k) => !k.demo) + 1;
 
